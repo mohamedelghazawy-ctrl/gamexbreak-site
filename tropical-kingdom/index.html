@@ -36,11 +36,11 @@ canvas{display:block}
 .gm-moves{border:2px solid #fffc;border-radius:calc(var(--u)*5);padding:calc(var(--u)*1) calc(var(--u)*4);display:flex;align-items:baseline;gap:calc(var(--u)*1);color:#fff}
 .gm-moves b{font-size:calc(var(--u)*5.5)}.gm-moves small{font-size:calc(var(--u)*3)}
 .gm-pause{width:calc(var(--u)*9.5);height:calc(var(--u)*9.5);border-radius:50%;background:#0e382acc;border:1.5px solid #02c39a66;color:#fff;font-size:calc(var(--u)*4.5);cursor:pointer}
-.gm-r2{display:flex;justify-content:space-between;align-items:center;margin-top:calc(var(--u)*1.5);font-weight:700;font-size:calc(var(--u)*3.6);color:#f1faee}
+.gm-r2{display:flex;align-items:center;gap:calc(var(--u)*2.5);margin-top:calc(var(--u)*1.5);font-weight:700;font-size:calc(var(--u)*3.6);color:#f1faee}.gm-sc{flex:1;min-width:0}.gm-r2a{display:flex;justify-content:space-between;align-items:center}
 .gm-stars span{font-size:calc(var(--u)*5);color:#ffffff55;margin:0 1px}.gm-stars span.on{color:#ffd166;text-shadow:0 0 8px #ffb703}
-.gm-prog{height:calc(var(--u)*2);background:#fff4;border-radius:99px;overflow:hidden;margin:calc(var(--u)*1) 0}
+.gm-prog{height:calc(var(--u)*2.2);background:#fff4;border-radius:99px;overflow:hidden;margin:calc(var(--u)*1) 0}
 .gm-prog i{display:block;height:100%;background:#ffb703;transition:width .3s}
-.gm-goals{display:flex;gap:calc(var(--u)*2);flex-wrap:wrap;justify-content:center}
+.gm-goals{display:flex;gap:calc(var(--u)*1.6);flex:none;max-width:48%;flex-wrap:wrap;justify-content:flex-start}
 .gm-goal{display:flex;align-items:center;gap:calc(var(--u)*1);background:#0004;border:1px solid #fff4;border-radius:calc(var(--u)*3);padding:calc(var(--u)*.8) calc(var(--u)*2);font-size:calc(var(--u)*3.2)}
 .gm-goal.done{background:#2ec4b644;border-color:#2ec4b6;color:#00f5d4}.gm-goal img{width:calc(var(--u)*6);height:calc(var(--u)*6)}
 .gm-mid{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0}
@@ -817,9 +817,20 @@ function drawHalo(x, w, h, hinted, pulse, dp) {
   x.fillStyle = radial(x, hinted ? [0xBBFFE500, 0x66FFB703, 0x00FFB703] : [0x99FFD166, 0x33FFB703, 0x00FFB703], cx, cy, R); x.fill();
   circ(x, cx, cy, w * .46 * (hinted ? pulse : 1)); x.strokeStyle = argb(0xFFFFD166); x.lineWidth = 3 * dp; x.stroke();
 }
+/* نفس صور التطبيق (emo_*.png) لست فواكه، والدراجون فروت يبقى مرسوماً */
+const EMO = { 0: ['emo_pineapple', 1.3], 2: ['emo_watermelon', 1], 3: ['emo_mango', 1], 4: ['emo_coconut', 1], 5: ['emo_kiwi', 1], 6: ['emo_strawberry', 1] };
+const OLD_DRAW = FRUIT_DRAW.slice ? FRUIT_DRAW.slice() : Object.assign({}, FRUIT_DRAW);
+Object.keys(EMO).forEach(k => {
+  const [nm, kk] = EMO[k], im = TFK.imgSync(nm);
+  FRUIT_DRAW[k] = function (x, w, h, dp) {
+    if (!im.complete || !im.naturalWidth) { OLD_DRAW[k](x, w, h, dp); return; }
+    const d = w * .82 * kk; x.drawImage(im, (w - d) / 2, (h - d) / 2, d, d);
+  };
+});
 /* أيقونة فاكهة (dataURL) للواجهة: نفس الرسم تماماً */
 const iconCache = {};
 function icon(t, px = 96) {
+  if (EMO[t]) return TFK.img(EMO[t][0]);
   const k = t + ':' + px; if (iconCache[k]) return iconCache[k];
   const c = document.createElement('canvas'); c.width = c.height = px; const x = c.getContext('2d');
   FRUIT_DRAW[t](x, px, px, px / 45);
@@ -2422,8 +2433,8 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
     els.top.innerHTML = `<div class="gm-r1"><div class="gm-lv"><b>${TFK.f('المستوى {0}', TFK.num(c.n))}</b><span>${c.diff}</span></div>
       <div class="gm-moves" style="background:${mc}"><b>${TFK.num(mv)}</b><small>${TFK.t('حركة')}</small></div>
       <button class="gm-pause" id="gm-pbtn" aria-label="pause">⏸</button></div>
-      <div class="gm-r2"><div class="gm-score">${TFK.f('النقاط: {0}', TFK.fmt(G.score))}</div><div class="gm-stars">${[1, 2, 3].map(i => `<span class="${st >= i ? 'on' : ''}">★</span>`).join('')}</div></div>
-      <div class="gm-prog"><i style="width:${pr * 100}%"></i></div><div class="gm-goals">${goals}</div>`;
+      <div class="gm-r2"><div class="gm-sc"><div class="gm-r2a"><div class="gm-score">${TFK.f('النقاط: {0}', TFK.fmt(G.score))}</div><div class="gm-stars">${[1, 2, 3].map(i => `<span class="${st >= i ? 'on' : ''}">★</span>`).join('')}</div></div>
+      <div class="gm-prog"><i style="width:${pr * 100}%"></i></div></div><div class="gm-goals">${goals}</div></div>`;
     els.top.querySelector('#gm-pbtn').onclick = pause;
   }
   function renderBoost() {
@@ -2432,7 +2443,7 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
     const row = TFK.el('div', 'gm-brow');
     TFK.BOOST.forEach(b => {
       const n = TFK.inv.get(b), d = TFK.el('div', 'gm-b' + (G.active === b ? ' sel' : '') + (n <= 0 ? ' zero' : ''));
-      d.innerHTML = `<span class="ic">${BT[b].icon}</span><span class="nm">${TFK.t(BT[b].title)}</span><i class="cnt">${TFK.num(n)}</i><u class="q">${TFK.t('؟')}</u>`;
+      d.innerHTML = `<span class="ic">${BT[b].icon}</span><i class="cnt">${TFK.num(n)}</i><u class="q">${TFK.t('؟')}</u>`;
       d.onclick = e => {
         if (e.target.classList.contains('q')) { TFK.alert(BT[b].icon + ' ' + TFK.t(BT[b].title), TFK.t(BT[b].desc) + '<br><br>' + TFK.t('\n\nاضغط على الأداة ثم على الخلية المطلوبة لاستخدامها.').trim(), null, { dismiss: true }); return; }
         selectBooster(b);
@@ -2640,18 +2651,19 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
   }
 
   /* ---------- render loop ---------- */
+  const EMO_N = { 0: 'emo_pineapple', 2: 'emo_watermelon', 3: 'emo_mango', 4: 'emo_coconut', 5: 'emo_kiwi', 6: 'emo_strawberry' };
   function sprite(t) {
     const k = t, s = Math.round(cs * .94); if (sprites[k] && sprites[k].width === s) return sprites[k];
-    const c = document.createElement('canvas'); c.width = c.height = s; TFK.fruit.FRUIT_DRAW[t](c.getContext('2d'), s, s, s / 45); return (sprites[k] = c);
+    const c = document.createElement('canvas'); c.width = c.height = s; TFK.fruit.FRUIT_DRAW[t](c.getContext('2d'), s, s, s / 45); if (t === 1 || TFK.imgSync(EMO_N[t]).naturalWidth) sprites[k] = c; return c;
   }
   function loop(now) {
     if (!alive) return; raf = requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000); last = now; if (!G) return;
     cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
     // board plate
     cx.fillStyle = 'rgba(5,24,18,.55)'; cx.beginPath(); cx.roundRect(0, 0, cv.width, cv.height, cs * .25); cx.fill();
-    cx.strokeStyle = 'rgba(2,195,154,.45)'; cx.lineWidth = 2 * dpr; cx.stroke();
+    
     cx.save(); cx.beginPath(); cx.roundRect(0, 0, cv.width, cv.height, cs * .25); cx.clip();
-    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { if ((r + c) & 1) { cx.fillStyle = 'rgba(255,255,255,.05)'; cx.fillRect(c * cs, r * cs, cs, cs); } }
+    cx.fillStyle = 'rgba(255,255,255,.075)'; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { cx.beginPath(); cx.roundRect(c * cs + cs * .05, r * cs + cs * .05, cs * .9, cs * .9, cs * .18); cx.fill(); }
     const pulse = 1 + .08 * Math.sin(now / 220), hint = G.hinted;
     const list = [...vis.entries()];
     for (const [id, v] of list) {
@@ -2695,6 +2707,7 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
       cx.lineWidth = cs * .16; cx.strokeStyle = '#1b1b1b'; cx.strokeText(p.text, x, y); cx.fillStyle = p.col; cx.fillText(p.text, x, y); cx.restore();
     }
     cx.restore();
+    cx.beginPath(); cx.roundRect(dpr, dpr, cv.width - 2 * dpr, cv.height - 2 * dpr, cs * .25); const fg = cx.createLinearGradient(0, 0, 0, cv.height); fg.addColorStop(0, '#a0612a'); fg.addColorStop(.5, '#ffb703'); fg.addColorStop(1, '#8a5420'); cx.strokeStyle = fg; cx.lineWidth = 4 * dpr; cx.stroke();
     // shake / flash (CSS)
     const st = (now - shake.t) / 400;
     if (st < 1) { const k = (1 - st) * shake.a * 6, ox = Math.sin(st * 38) * k, oy = Math.cos(st * 41) * k * .8; wrap.style.transform = `translate(${ox}px,${oy}px) rotate(${Math.sin(st * 30) * (1 - st) * shake.a * .9}deg)`; } else if (wrap.style.transform) wrap.style.transform = '';
