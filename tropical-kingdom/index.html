@@ -3353,9 +3353,6 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
       <div class="lang"><span>🌐</span>${['ar', 'en'].map(c => `<button class="btn ${TFK.lang === c ? 'g' : 'd'}" data-l="${c}">${c === 'ar' ? 'العربية' : 'English'}</button>`).join('')}</div>`;
     w.querySelector('#s-snd').onchange = e => P.putBool('sound_enabled', e.target.checked); w.querySelector('#s-hap').onchange = e => P.putBool('haptics_enabled', e.target.checked);
     w.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { if (b.dataset.l !== TFK.lang) TFK.setLang(b.dataset.l); });
-    const tb = TFK.el('button', 'btn d', '🧪 فتح المنارة (تجريبي مؤقت)');
-    tb.onclick = () => { const I = TFK.island; if (I) { I.s.pal = Math.max(I.s.pal || 0, 3); I.s.gems = (I.s.gems || 0) + 500; TFK.vm.islandChanged(); } if (TFK.Farm) for (let i = 0; i < 7; i++) TFK.Farm.addSeeds(i, 5); TFK.toast('🧪 المنارة مفتوحة +٥٠٠ جوهرة +٥ بذور لكل نوع', 2600); d.close(); };
-    w.appendChild(tb);
     const c = TFK.el('button', 'btn b', TFK.t('إغلاق')); const d = TFK.dialog(w, { dismiss: true }); c.onclick = () => d.close(); w.appendChild(c);
   }
 
