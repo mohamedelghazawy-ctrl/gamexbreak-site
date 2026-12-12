@@ -223,6 +223,17 @@ canvas{display:block}
 .fm-sbtn,.fm-row{min-width:0}.fm-sbtn b,.fm-rh b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .dlg:has(.fm-dlg){padding:calc(var(--u)*2.6);width:min(92%,calc(var(--u)*92))}
 .fm-dlg{padding:0;min-width:0;width:100%}
+
+/* خطوط أكبر: أقل حجم = حجم اسم الفاكهة */
+.fm-dlg p{font-size:calc(var(--u)*3.6);line-height:1.5}
+.fm-sbtn b{font-size:calc(var(--u)*3.6)}.fm-sbtn small{font-size:calc(var(--u)*3.6);line-height:1.3}.fm-sbtn img{height:calc(var(--u)*11)}
+.fm-rh b{font-size:calc(var(--u)*3.8)}.fm-rh img{width:calc(var(--u)*8.5);height:calc(var(--u)*8.5)}
+.fm-row>small{font-size:calc(var(--u)*3.8);font-weight:800;opacity:1}
+.fm-row .fm-sell{font-size:calc(var(--u)*3.8);font-weight:800;padding:calc(var(--u)*1.2) 0}
+.fm-upc{padding:0;background:none}.fm-upc .btn{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.6);font-size:calc(var(--u)*3.8);line-height:1.25;padding:calc(var(--u)*1.2)}
+.fm-pill{font-size:calc(var(--u)*3.6)}.fm-lv{font-size:calc(var(--u)*3.6);min-width:calc(var(--u)*6.4);height:calc(var(--u)*6.4)}.fm-lock b{font-size:calc(var(--u)*3.8)}
+.fm-seed i{font-size:calc(var(--u)*3.6);min-width:calc(var(--u)*5.8);height:calc(var(--u)*5.8)}
+.fm-ship{pointer-events:none}
 </style></head><body><div id="bgfx"></div>
 <div id="stage">
   <div class="scr" id="scr-splash"></div>
@@ -1809,7 +1820,7 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
    المحرك: TFK.Farm  |  الشاشات: 'sea' و 'farm'  |  الربط باللعب في game.js (فتيات الأهداف وحركة البذور) */
 (function () {
   'use strict';
-  Object.assign(window.__EN = window.__EN || {}, {"+{0} بذور {1}": "+{0} {1} seeds", "{0} د": "{0} min", "{0} س {1} د": "{0}h {1}m", "{0} ينمو": "{0} growing", "أرض {0}": "Plot {0}", "أكمل الآن": "Finish now", "أول محصول ينضج بعد ٣ ثوانٍ!": "Your first crop ripens in 3 seconds!", "اختر بذرة لزراعتها": "Pick a seed to plant", "اضغط على أرض فارغة لزراعة بذرة": "Tap an empty plot to plant a seed", "اضغط على الجزيرة للإبحار": "Tap the island to sail", "اضغط للمتابعة": "Tap to continue", "افتح هذه الأرض مقابل {0} جوهرة": "Unlock this plot for {0} gems", "البحر الواسع يناديك": "The wide sea is calling you", "الحصاد: {0}": "Harvest: {0}", "السعة لكل محصول: {0}": "Capacity per crop: {0}", "المخزن": "Storage", "المخزن ممتلئ! لا يمكن الحصاد": "Storage is full! Can't harvest", "المنارة تضيء من جديد…": "The lighthouse shines again…", "تجاوزت سعة المخزن: ضاع {0}": "Over capacity: {0} lost", "ترقية الأرض": "Upgrade plot", "ترقية الأرض {0} إلى المستوى {1}": "Upgrade plot {0} to level {1}", "ترقية المخزن": "Upgrade storage", "جارٍ ترقية المخزن": "Upgrading storage", "جزر جديدة قريبًا…": "New islands soon…", "جزيرة الفاكهة": "Fruit Island", "جزيرة القصر": "Palace Island", "شاهد الإعلان لتسريع الوقت": "Watch an ad to speed up", "ظهرت جزيرة الفاكهة!": "Fruit Island has appeared!", "لا توجد بذور من هذا النوع": "No seeds of this kind", "لا توجد بذور. اجمع الفواكه المطلوبة في المراحل لتحصل على بذور.": "No seeds. Collect goal fruits in levels to earn seeds.", "نسيم الجزيرة: المحاصيل أسرع ١٠ دقائق": "Island breeze: crops are 10 minutes faster", "هدية البداية: بذور فراولة وكيوي": "Starter gift: strawberry and kiwi seeds", "ينقصك جواهر": "Not enough gems", "−٣٠ دقيقة": "−30 min", "المنارة تُفتح عند قصر الملكة مستوى ٣": "The lighthouse opens at Palace level 3"});
+  Object.assign(window.__EN = window.__EN || {}, {"بيع": "Sell", "زر «بيع» يبيع كل ما في المخزن من هذه الفاكهة مقابل جواهر": "The Sell button sells all of this fruit in storage for gems", "+{0} بذور {1}": "+{0} {1} seeds", "{0} د": "{0} min", "{0} س {1} د": "{0}h {1}m", "{0} ينمو": "{0} growing", "أرض {0}": "Plot {0}", "أكمل الآن": "Finish now", "أول محصول ينضج بعد ٣ ثوانٍ!": "Your first crop ripens in 3 seconds!", "اختر بذرة لزراعتها": "Pick a seed to plant", "اضغط على أرض فارغة لزراعة بذرة": "Tap an empty plot to plant a seed", "اضغط على الجزيرة للإبحار": "Tap the island to sail", "اضغط للمتابعة": "Tap to continue", "افتح هذه الأرض مقابل {0} جوهرة": "Unlock this plot for {0} gems", "البحر الواسع يناديك": "The wide sea is calling you", "الحصاد: {0}": "Harvest: {0}", "السعة لكل محصول: {0}": "Capacity per crop: {0}", "المخزن": "Storage", "المخزن ممتلئ! لا يمكن الحصاد": "Storage is full! Can't harvest", "المنارة تضيء من جديد…": "The lighthouse shines again…", "تجاوزت سعة المخزن: ضاع {0}": "Over capacity: {0} lost", "ترقية الأرض": "Upgrade plot", "ترقية الأرض {0} إلى المستوى {1}": "Upgrade plot {0} to level {1}", "ترقية المخزن": "Upgrade storage", "جارٍ ترقية المخزن": "Upgrading storage", "جزر جديدة قريبًا…": "New islands soon…", "جزيرة الفاكهة": "Fruit Island", "جزيرة القصر": "Palace Island", "شاهد الإعلان لتسريع الوقت": "Watch an ad to speed up", "ظهرت جزيرة الفاكهة!": "Fruit Island has appeared!", "لا توجد بذور من هذا النوع": "No seeds of this kind", "لا توجد بذور. اجمع الفواكه المطلوبة في المراحل لتحصل على بذور.": "No seeds. Collect goal fruits in levels to earn seeds.", "نسيم الجزيرة: المحاصيل أسرع ١٠ دقائق": "Island breeze: crops are 10 minutes faster", "هدية البداية: بذور فراولة وكيوي": "Starter gift: strawberry and kiwi seeds", "ينقصك جواهر": "Not enough gems", "−٣٠ دقيقة": "−30 min", "المنارة تُفتح عند قصر الملكة مستوى ٣": "The lighthouse opens at Palace level 3"});
   const TFK = window.TFK, t = TFK.t, f = TFK.f, num = TFK.num;
   const MIN = 60000, SAVE_KEY = 'farm_save', AD_MS = 30 * MIN, WIN_BOOST_MS = 10 * MIN;
   const PLOTS = 6, FREE_PLOTS = 3, PLOT_UNLOCK = [0, 0, 0, 80, 160, 260], MAX_PLOT_LV = 15, MAX_STORE_LV = 15, SEED_FRUITS = 5;
@@ -1957,7 +1968,7 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
   /* ====================================================================== جزيرة الفاكهة */
   // مواضع الأراضي الستة على خلفية الجزيرة (نسب من عرض/ارتفاع العالم ١٠٠٠×١٧٧٨ تقريباً) — x,y مركز الأرض
   const POS = [[.44, .43], [.69, .47], [.27, .50], [.53, .525], [.37, .60], [.64, .60]];
-  const HOUSE = [.27, .335, .34], SHIP = [.29, .80, .36];
+  const HOUSE = [.34, .315, .34], SHIP = [.29, .80, .36];
   TFK.screens.farm = (function () {
     let host, world, offFit, iv = 0, alive = false, sig = '';
     function plotHtml(i, now) {
@@ -1982,7 +1993,7 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
       world.innerHTML = h;
       sig = signature(now);
       world.querySelectorAll('.fm-plot').forEach(el => el.onclick = () => onPlot(+el.dataset.p));
-      world.querySelector('#fm-house').onclick = world.querySelector('#fm-ship').onclick = () => { TFK.sfx.play('tap'); showStore(); };
+      world.querySelector('#fm-house').onclick = () => { TFK.sfx.play('tap'); showStore(); };
     }
     const signature = now => JSON.stringify([S.plots.map(p => Farm.state(p, now) + p.crop + p.lv), S.storeLv, S.storeUp > now, S.tut]);
     function renderHud() {
@@ -2063,14 +2074,14 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
     }
     function showStore() {
       const now = Date.now(); Farm.tick(now); const cap = Farm.storeCap(S.storeLv), upg = S.storeUp > now;
-      let h = `<div class="dlg-in fm-dlg"><h3>📦 ${E(t('المخزن'))} · ${E(f('المستوى {0}', num(S.storeLv)))}</h3><p>${E(f('السعة لكل محصول: {0}', num(cap)))}</p><div class="fm-rows">`;
+      let h = `<div class="dlg-in fm-dlg"><h3>📦 ${E(t('المخزن'))} · ${E(f('المستوى {0}', num(S.storeLv)))}</h3><p>${E(f('السعة لكل محصول: {0}', num(cap)))}<br>${E(t('زر «بيع» يبيع كل ما في المخزن من هذه الفاكهة مقابل جواهر'))}</p><div class="fm-rows">`;
       for (let c = 0; c < 7; c++) {
         h += `<div class="fm-row"><div class="fm-rh"><img src="${TFK.fruit.icon(c, 64)}"><b>${E(cname(c))}</b></div><div class="fm-bar sm"><b style="width:${S.store[c] / cap * 100}%"></b></div><small>${num(S.store[c])}/${num(cap)} · 🌱 ${num(S.seeds[c])}</small>
-          <button class="btn g fm-sell" data-c="${c}" ${S.store[c] ? '' : 'disabled'}>💎 ${num(Farm.sellValue(c))}</button></div>`;
+          <button class="btn g fm-sell" data-c="${c}" ${S.store[c] ? '' : 'disabled'}>${E(t('بيع'))} 💎 ${num(Farm.sellValue(c))}</button></div>`;
       }
+      if (!upg && S.storeLv < MAX_STORE_LV) h += `<div class="fm-row fm-upc"><button class="btn b" id="fm-sup"><span>⬆ ${E(t('ترقية المخزن'))}</span><span>💎 ${num(Farm.storeUpCost(S.storeLv))}</span><span>⏱ ${dur(Farm.storeUpMs(S.storeLv))}</span></button></div>`;
       h += '</div>';
       if (upg) h += `<p class="fm-upn">🔨 ${E(t('جارٍ ترقية المخزن'))} <span id="fm-sc"></span></p><div class="dlg-btns"><button class="btn adb" id="fm-sad">📺 ${E(t('−٣٠ دقيقة'))}</button><button class="btn g" id="fm-sfin"></button></div>`;
-      else if (S.storeLv < MAX_STORE_LV) h += `<button class="btn b fm-up" id="fm-sup">⬆ ${E(t('ترقية المخزن'))} · 💎 ${num(Farm.storeUpCost(S.storeLv))} · ⏱ ${dur(Farm.storeUpMs(S.storeLv))}</button>`;
       h += `<div class="dlg-btns"><button class="btn d" id="fm-x">${E(t('إغلاق'))}</button></div></div>`;
       dlg(h, (el, d) => {
         el.querySelectorAll('.fm-sell').forEach(b => b.onclick = () => { const g = Farm.sell(+b.dataset.c, 999); if (g) { TFK.sfx.play('coin'); d.close(); toast('💎 +' + num(g)); refresh(true); showStore(); } });
