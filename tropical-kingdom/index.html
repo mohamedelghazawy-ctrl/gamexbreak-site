@@ -234,6 +234,11 @@ canvas{display:block}
 .fm-pill{font-size:calc(var(--u)*3.6)}.fm-lv{font-size:calc(var(--u)*3.6);min-width:calc(var(--u)*6.4);height:calc(var(--u)*6.4)}.fm-lock b{font-size:calc(var(--u)*3.8)}
 .fm-seed i{font-size:calc(var(--u)*3.6);min-width:calc(var(--u)*5.8);height:calc(var(--u)*5.8)}
 .fm-ship{pointer-events:none}
+
+.sea-intro{background:#010a1de6;transition:opacity .8s,background 6s linear}.sea-intro.dawn{background:#02122b5c}
+.sea-beam{position:absolute;left:50%;top:66.5%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:10;opacity:.9;mix-blend-mode:screen;transition:opacity .9s;
+ background:conic-gradient(from 0deg,#fff4b300 0deg,#fff4b3d0 8deg,#fff4b300 34deg,#fff4b300 180deg,#fff4b366 188deg,#fff4b300 212deg);animation:beamSpin 4.2s linear infinite}
+.sea-beam.out{opacity:0}@keyframes beamSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 </style></head><body><div id="bgfx"></div>
 <div id="stage">
   <div class="scr" id="scr-splash"></div>
@@ -1654,7 +1659,7 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
           h += tag(name + ' ' + fa(e.s.pal), dx, dy + 12, id, true); continue;
         }
         const m = (built ? D.BMETA : D.RMETA)[id], w = m.w * D.BDS * D.IFAC, hh = m.h * D.BDS * D.IFAC, off = m.off * D.BDS * D.IFAC;
-        h += '<img class="isl-site' + (site.soon && !(id === 7 && TFK.Farm && TFK.Farm.unlocked()) ? ' dim' : '') + '" data-site="' + id + '" draggable="false" src="' + TFK.img((built ? 'isl_b' : 'isl_r') + id) + '" style="left:' + (dx - w / 2) + 'px;top:' + (dy - (hh - off)) + 'px;width:' + w + 'px;height:' + hh + 'px">';
+        h += '<img class="isl-site' + (site.soon && !(id === 7 && TFK.Farm && TFK.Farm.unlocked()) ? ' dim' : '') + '" data-site="' + id + '" draggable="false" src="' + TFK.img((built || (id === 7 && TFK.Farm && TFK.Farm.unlocked()) ? 'isl_b' : 'isl_r') + id) + '" style="left:' + (dx - w / 2) + 'px;top:' + (dy - (hh - off)) + 'px;width:' + w + 'px;height:' + hh + 'px">';
         h += tag(name + (built ? ' ' + fa(e.lvOf(id)) : building ? ' 🚧' : ''), dx, dy + 6, id, built);
         let bd = null; if (built && ready.includes(id)) bd = ['!', '#FF5D73']; else if (built && site.needsWorker && !(e.s.wk[id] > 0) && !e.workerFree(id)) bd = ['👷', '#F4B942'];
         if (bd) h += '<div class="isl-badge" style="left:' + (dx + w / 4) + 'px;top:' + (dy - hh / 2) + 'px;background:' + bd[1] + '">' + bd[0] + '</div>';
@@ -1929,7 +1934,7 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
           <img class="sea-isle" id="sea-isle" src="${TFK.img('fm_icon')}" draggable="false"><div class="sea-tag" id="sea-tag">🌴 ${E(t('جزيرة الفاكهة'))}</div>
           <div class="sea-fog" id="sea-fog"><img src="${TFK.img('fm_icon')}" draggable="false"><span>${E(t('جزر جديدة قريبًا…'))}</span></div>
           <img class="sea-ship" id="sea-ship" src="${TFK.img('fm_ship')}" draggable="false"></div>
-          <div class="fm-hud"><button class="fm-back" id="sea-back">➜</button><div class="fm-chip" id="sea-gems"></div></div><div class="sea-cap" id="sea-cap"></div>`;
+          <div class="fm-hud"><button class="fm-back" id="sea-back">➜</button><div class="fm-chip" id="sea-gems"></div><button class="fm-back" id="sea-replay" style="margin-inline-start:auto" aria-label="replay">🎬</button></div><div class="sea-cap" id="sea-cap"></div>`;
         world = host.querySelector('#sea-w'); offFit = fit(host, world, 900, 1600);
         host.querySelector('#sea-gems').textContent = gemsTxt();
         host.querySelector('#sea-back').onclick = () => { TFK.sfx.play('tap'); TFK.go('island'); };
@@ -1948,18 +1953,28 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
         };
         isle.onclick = tag.onclick = () => { TFK.sfx.play('tap'); sail(); };
         const reveal = () => { isle.classList.add('on'); tag.classList.add('on'); fog.classList.add('on'); cap.textContent = t('اضغط على الجزيرة للإبحار'); cap.classList.add('on'); };
-        if (!S.cut) {
-          // مشهد افتتاحي: المنارة تضيء ثم تظهر الجزيرة
+        const glow = host.querySelector('#sea-glow');
+        // مشهد افتتاحي: ليل → المنارة تضيء ويدور شعاعها → ينقشع الظلام وتظهر جزيرة الفاكهة
+        const intro = first => {
           const lines = [t('المنارة تضيء من جديد…'), t('البحر الواسع يناديك'), t('ظهرت جزيرة الفاكهة!')];
+          [isle, tag, fog, cap].forEach(e => e.classList.remove('on'));
           const ov = TFK.el('div', 'sea-intro', '<div class="sea-line" id="sea-line"></div><div class="sea-skip">' + E(t('اضغط للمتابعة')) + '</div>');
-          host.appendChild(ov); host.querySelector('#sea-glow').classList.add('on'); TFK.sfx.play('boost');
-          let step = 0, done = false;
-          const line = ov.querySelector('#sea-line');
-          const finish = () => { if (done) return; done = true; ov.classList.add('out'); setTimeout(() => ov.remove(), 600); reveal(); TFK.sfx.play('win'); if (Farm.firstOpen()) later(() => TFK.toast('🌱 ' + t('هدية البداية: بذور فراولة وكيوي'), 2800), 900); };
-          const next = () => { if (done) return; if (step >= lines.length) { finish(); return; } line.textContent = lines[step++]; line.classList.remove('pop'); void line.offsetWidth; line.classList.add('pop'); later(next, 1500); };
-          ov.onclick = () => { if (step >= 1) finish(); };
+          const beam = TFK.el('div', 'sea-beam'); world.appendChild(beam); host.appendChild(ov);
+          glow.classList.add('on'); TFK.sfx.play('boost'); setTimeout(() => ov.classList.add('dawn'), 60);
+          let step = 0, done = false; const line = ov.querySelector('#sea-line'), t0 = Date.now();
+          const finish = () => {
+            if (done) return; done = true; ov.classList.add('out'); beam.classList.add('out'); setTimeout(() => { ov.remove(); beam.remove(); }, 900); reveal(); TFK.sfx.play('win');
+            if (first && Farm.firstOpen()) later(() => TFK.toast('🌱 ' + t('هدية البداية: بذور فراولة وكيوي'), 2800), 900);
+          };
+          const next = () => {
+            if (done) return; if (step >= lines.length) { finish(); return; }
+            line.textContent = lines[step++]; line.classList.remove('pop'); void line.offsetWidth; line.classList.add('pop'); later(next, 2300);
+          };
+          ov.onclick = () => { if (Date.now() - t0 > 1500) finish(); };
           next();
-        } else { host.querySelector('#sea-glow').classList.add('on'); reveal(); }
+        };
+        host.querySelector('#sea-replay').onclick = () => { if (!ship.classList.contains('go') && !host.querySelector('.sea-intro')) { TFK.sfx.play('tap'); intro(false); } };
+        if (!S.cut) intro(true); else { glow.classList.add('on'); reveal(); }
       },
       leave() { alive = false; timers.forEach(clearTimeout); timers = []; if (offFit) offFit(); }
     };
