@@ -2801,7 +2801,9 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
     const side = Math.floor(Math.min(mid.width - 8, mid.height)); cssW = Math.max(120, side);
     dpr = Math.min(2, window.devicePixelRatio || 1); cv.style.width = cv.style.height = cssW + 'px'; cv.width = cv.height = Math.round(cssW * dpr); cs = cv.width / COLS; sprites = {};
     wrap.style.width = wrap.style.height = cssW + 'px';
-    els.slack = (mid.height - cssW) / 2; renderQueen(); renderGirls();
+    // نزّل اللوحة بحجم صف واحد لتوسيع مساحة الملكة والفتيات (بحد أقصى نصف المساحة الفارغة)
+    const free = mid.height - cssW, shift = Math.max(0, Math.min(cssW / COLS, free / 2 - 2));
+    wrap.style.marginTop = (shift * 2) + 'px'; els.slack = free / 2 + shift; renderQueen(); renderGirls();
   }
 
   /* ---------- level start ---------- */
@@ -2835,7 +2837,6 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
   }
   function renderBoost() {
     els.boost.innerHTML = '';
-    if (G.active) { const t = TFK.el('div', 'gm-prompt', TFK.f('انقر على أي خلية لاستخدام {0}', TFK.t(BT[G.active].title))); els.boost.appendChild(t); }
     const row = TFK.el('div', 'gm-brow');
     TFK.BOOST.forEach(b => {
       const n = TFK.inv.get(b), d = TFK.el('div', 'gm-b' + (G.active === b ? ' sel' : '') + (n <= 0 ? ' zero' : ''));
