@@ -247,6 +247,7 @@ canvas{display:block}
 .gm-girl .gstrap{position:absolute;left:0;top:0;pointer-events:none}
 .gm-girl .gm-bask{position:absolute;margin:0}.gm-girl .gm-bask .bf{bottom:38%}
 .gm-girl .gimg{animation:none}.gm-girl.hop .gimg{animation:fmHop .5s ease-in-out 2}
+.gm-girl .gimg{position:absolute;left:50%;top:0;width:auto;max-width:none;transform:translateX(-50%)}.gm-girl.hop .gimg{animation:fmHopX .5s ease-in-out 2}@keyframes fmHopX{50%{transform:translateX(-50%) translateY(-12%)}}
 </style></head><body><div id="bgfx"></div>
 <div id="stage">
   <div class="scr" id="scr-splash"></div>
@@ -2642,9 +2643,9 @@ TFK.fruit = { FRUIT_DRAW, FR, icon, starIcon, drawStriped, drawBomb, drawRainbow
       const goal = G.cfg.goals[f], done = (G.collected[f] || 0) >= goal, shown = Math.min(goal, G.collected[f] || 0), ic = TFK.fruit.icon(f, 48);
       const d = TFK.el('div', 'gm-girl'); d.style.cssText = `width:${ws}px;height:${gh}px`;
       if (done) { d.style.visibility = 'hidden'; els.girls.appendChild(d); return; }
-      const iw = Math.min(ws, gh * GIRL_AR[f]), cx = ws / 2, sy = gh * .37, off = iw * .17, bo = bw * .36;
-      const line = sg => `<line x1="${cx + sg * off}" y1="${sy}" x2="${cx + sg * bo}" y2="${tray + 2}" stroke="#3e2410" stroke-width="5" stroke-linecap="round"/><line x1="${cx + sg * off}" y1="${sy}" x2="${cx + sg * bo}" y2="${tray + 2}" stroke="#b07a3e" stroke-width="3" stroke-linecap="round"/>`;
-      d.innerHTML = `<img class="gimg" src="${TFK.Farm.girlSrc(f)}" draggable="false" style="width:${ws}px;height:${gh}px">
+      const iw = gh * GIRL_AR[f], cx = ws / 2, sy = gh * .43, off = iw * .21, bo = bw * .36;
+      const line = sg => `<line x1="${cx + sg * off}" y1="${sy}" x2="${cx + sg * bo}" y2="${tray + 2}" stroke="#3e2410" stroke-width="4" stroke-linecap="round"/><line x1="${cx + sg * off}" y1="${sy}" x2="${cx + sg * bo}" y2="${tray + 2}" stroke="#b07a3e" stroke-width="2.4" stroke-linecap="round"/>`;
+      d.innerHTML = `<img class="gimg" src="${TFK.Farm.girlSrc(f)}" draggable="false" style="height:${gh}px">
         <svg class="gstrap" width="${ws}" height="${gh}" viewBox="0 0 ${ws} ${gh}">${line(-1)}${line(1)}</svg>
         <div class="gm-bask" style="width:${bw}px;height:${bh}px;left:${(ws - bw) / 2}px;top:${bt}px"><div class="bf"><img src="${ic}" style="width:${bh * .62}px"><img src="${ic}" style="width:${bh * .62}px"></div><div class="bb"><span class="bt"></span></div></div>`;
       els.girls.appendChild(d); girls[f] = { el: d, bask: d.querySelector('.gm-bask'), txt: d.querySelector('.bt'), shown, goal };
